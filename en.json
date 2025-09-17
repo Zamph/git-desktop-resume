@@ -1,0 +1,13 @@
+{
+  "greeting": "Hello My name is champ<br>I want to be a",
+  "welcome": "programmer",
+  "description": "This is My web present",
+  "about":"I am an enthusiastic beginner who is eager to start my journey as a programmer. Although I am new to this field, I am highly motivated and committed to learning programming skills as well as exploring new tools and technologies. I believe that with dedication and effort, I can continuously improve and grow in this career. I am also eager to gain real-world experience, collaborate with a team, and develop myself into a skilled and valuable programmer in the future.",
+  "nav_home": "HOME PAGE",
+  "nav_me": "Me",
+  "nav_mypro": "My project",
+  "nav_skill": "Skill",
+  "nav_about": "About me",
+  "nav_resume": "Resume PDF",
+  "nav_contact": "Contact me"
+}
