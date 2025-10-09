@@ -7,7 +7,7 @@
 body{
   min-height: 100vh;
   background: linear-gradient(to bottom, #0b0b2b, #1b2735 70%, #090a0f);
-  Overflow: auto;
+   overflow: auto;
 }   
 .stars {
   width: 1px;
@@ -96,9 +96,8 @@ body{
 nav{
     position: relative; 
     background-color:#090a0f;
-    height: 60px;
     z-index: 1000;
-    
+    max-width: auto;
 }
 .menu{
    display: flex;
@@ -135,23 +134,42 @@ nav a:hover{
 }
 .con-main{
     display: flex;
-    justify-content: space-between;
     align-items: center;    
     position: relative;
     z-index: 500;
-
-}
-
-.koprub {
-    position: relative; 
-    display: flex;
-    z-index: 500;
-   
 }
 .write{
     padding: 144px;
-    align-items: center;
 }
+.koprub {
+   border-radius: 50%; 
+   width: 500px; /* ปรับขนาดตามต้องการ */
+    height: 500px;
+    overflow: hidden; 
+    border: 5px solid #010007;
+    background-color: #01014490;
+    display: flex; /* ทำให้ .koprub เป็น Flex Container */
+    justify-content: center; /* จัดให้เนื้อหาในแนวนอนอยู่ตรงกลาง */
+    align-items: center; /* จัดให้เนื้อหาในแนวตั้งอยู่ตรงกลาง */
+    z-index: 800;
+    /* ตัวเลือก: จัดให้อยู่ตรงกลางของพื้นที่ที่ div อยู่ (ถ้ามี) */
+    margin: 20px auto; 
+}
+
+.koprub img {
+    height: auto;      
+    width: auto;         
+    object-fit: contain; 
+    margin: 0 auto;      
+    position: relative; 
+    display: flex;
+    z-index: 500;
+    object-fit: cover;
+    width: 100%;
+    height: auto; 
+}
+
+
 .text{
     font-size: 4rem;
     padding: 30px;
@@ -165,21 +183,12 @@ nav a:hover{
     color :darkgray;
 }         
                                   
-.koprub img {
-    height: 100vh;       /* ให้รูปสูงเท่ากับความสูงของจอ */
-    width: auto;         /* ปรับความกว้างตามสัดส่วน */
-    object-fit: contain; /* รักษาสัดส่วน ไม่ให้ภาพบิดเบี้ยว */
-    display: block;
-    margin: 0 auto;      /* จัดให้อยู่กึ่งกลางแนวนอน */
-    float: right;
-}
 
 
 .contact-info {
     display: flex;
-    align-items: center;  /* ไอคอนกับตัวอักษรตรงกลางแนวตั้ง */
+    align-items: center;  
     gap: 1rem;
-    font-size: 24px;
     color: white;
     font-weight: bold;
 }
@@ -195,13 +204,22 @@ nav a:hover{
     justify-content: center;  /* จัดกึ่งกลางแนวตั้ง */
     height: 100vh;            /* เต็มหน้าจอ */
     gap: 1rem;       
-    padding-left: 5rem;  
 }
 .info-about-me{
-    font-size: 35px;
-    margin: 65px;
-    width: 552px;
-    color: aliceblue;
+    
+    background-color: rgba(255, 255, 255, 0.667);
+    border-radius: 10%;
+    padding: 3vh; 
+    color: #333;     
+    box-shadow: 0 4px 8px rgb(0, 0, 0); 
+    max-width: 550px;
+    margin: 0 auto
+}
+.about{
+   font-size: 2vw;
+   letter-spacing: -0.7px; 
+    word-spacing: -2px; 
+    line-height: 1.6; 
 }
 /*nav menu*/
 .menu li :hover {
@@ -277,7 +295,7 @@ nav a:hover{
 }
 /*skill*/
 .Box_skill {
-    color: #fff;
+    background-color: #fff;
     display: flex;
     justify-content: center;
     border: 1px solid pink;
@@ -285,18 +303,50 @@ nav a:hover{
     width: 200px;
     height: 200px;
 }
-#css_icon{
-    width: 120px;
-    height: 150px;
+ 
+.list{
+    display: flex; 
+    gap: 20px;
+    perspective: 1000px;  
+}
+.card{
+    width: 200px; 
+    height: 250px;
+    position: relative;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.8s;
     
 }
-.list{
-    display: flex;
+.Box_skill img {
+    /* KEY STYLES FOR THE IMAGE */
+    max-width: 100%; /* Ensures the image is never wider than its container */
+    max-height: 100%; /* Ensures the image is never taller than its container */
+    height: auto;    /* Maintains the image's aspect ratio */
+    object-fit: contain; /* Important: Scales the image to fit without cropping */
 }
-.Box_skill{
-  animation: bounceInUp infinite 3s;
+.Box_skill,.back-Box_skill {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+   
+}
 
-} 
+.back-Box_skill{
+  background-color: #333; 
+    color: white;
+    font-size: 2em;
+  
+    transform: rotateY(180deg);
+}
+.card:hover {
+    transform: rotateY(180deg);
+}
 .Box_skil:hover{
     animation: bounceInUp infinite 3s;
 }
@@ -352,4 +402,28 @@ nav a:hover{
 }
 .lang-text{
   color: white;
+}
+/* สไตล์พื้นฐาน: ใช้กับ Mobile (เริ่มต้น) */
+/* @media: สำหรับโทรศัพท์มือถือแนวนอนและจอขนาดเล็ก (>= 576px) */
+@media  (max-width: 768px) { 
+  .menu{
+    display: none;
+  }
+
+ }
+    
+
+/* @media: สำหรับแท็บเล็ต (>= 768px) */
+@media (min-width: 768px) {
+  
+}
+
+/* @media: สำหรับคอมพิวเตอร์ตั้งโต๊ะขนาดเล็ก (>= 992px) */
+@media (min-width: 992px) {
+
+}
+
+/* @media: สำหรับคอมพิวเตอร์ตั้งโต๊ะขนาดใหญ่ (>= 1200px) */
+@media (min-width: 1200px) {
+ 
 }
