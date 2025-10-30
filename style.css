@@ -95,9 +95,8 @@ body{
 
 nav{
     position: relative; 
-    background-color:#090a0f;
     z-index: 1000;
-    max-width: auto;
+    width: 100vw; 
 }
 .menu{
    display: flex;
@@ -129,44 +128,65 @@ a{
     text-decoration: none;
     color :darkgray
 }
-nav a:hover{
-    color:red;
-}
+
 .con-main{
     display: flex;
     align-items: center;    
     position: relative;
     z-index: 500;
+    justify-content: center;
+}
+.con-main-skill{
+    display: flex;
+    align-items: end;   
+    position: relative;
+    z-index: 500;
+    justify-content: space-around;
+    
 }
 .write{
-    padding: 144px;
+    padding: 140px;
 }
 .koprub {
-   border-radius: 50%; 
-   width: 500px; /* ปรับขนาดตามต้องการ */
-    height: 500px;
-    overflow: hidden; 
-    border: 5px solid #010007;
-    background-color: #01014490;
-    display: flex; /* ทำให้ .koprub เป็น Flex Container */
-    justify-content: center; /* จัดให้เนื้อหาในแนวนอนอยู่ตรงกลาง */
-    align-items: center; /* จัดให้เนื้อหาในแนวตั้งอยู่ตรงกลาง */
-    z-index: 800;
-    /* ตัวเลือก: จัดให้อยู่ตรงกลางของพื้นที่ที่ div อยู่ (ถ้ามี) */
-    margin: 20px auto; 
+   position: relative;
+  width: 260px;
+  height: 260px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.portal-ring {
+  position: absolute;
+  
+  inset: -32px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    #ff6b00,
+    #ffb347,
+    #ff6b00,
+    #ffb347,
+    #ff6b00
+  );
+  mask: radial-gradient(circle at center, transparent 60%, black 61%);
+  -webkit-mask: radial-gradient(circle at center, transparent 60%, black 61%);
+  box-shadow: 0 0 45px 15px rgba(255, 120, 0, 0.6);
+  animation: spin 4s linear infinite;
+}
+.koprub img {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  object-fit: cover;
+  z-index: 500;
+  box-shadow: 0 0 20px rgba(255, 150, 0, 0.5);
+  animation: spin 4s linear infinite;
 }
 
-.koprub img {
-    height: auto;      
-    width: auto;         
-    object-fit: contain; 
-    margin: 0 auto;      
-    position: relative; 
-    display: flex;
-    z-index: 500;
-    object-fit: cover;
-    width: 100%;
-    height: auto; 
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 
@@ -182,9 +202,6 @@ nav a:hover{
     text-align: center;
     color :darkgray;
 }         
-                                  
-
-
 .contact-info {
     display: flex;
     align-items: center;  
@@ -203,10 +220,10 @@ nav a:hover{
     flex-direction: column;   /* เรียงแนวตั้ง */
     justify-content: center;  /* จัดกึ่งกลางแนวตั้ง */
     height: 100vh;            /* เต็มหน้าจอ */
-    gap: 1rem;       
+    gap: 1rem;      
+    padding: 150px; 
 }
 .info-about-me{
-    
     background-color: rgba(255, 255, 255, 0.667);
     border-radius: 10%;
     padding: 3vh; 
@@ -237,10 +254,12 @@ nav a:hover{
   position: absolute;
   top: 100%; /* ให้ dropdown อยู่ใต้เมนูหลัก */
   left: 0;
-  background: #000000;
+  background: rgba(255, 255, 255, 0.1);  /* สีขาวโปร่งใส 10% */
+  backdrop-filter: blur(8px);            /* เบลอพื้นหลัง */
   list-style: none;
   min-width: 150px;
   border-radius: 5px;
+  text-decoration: none;
 }
 .menu li a {
   color: #fff;
@@ -255,33 +274,33 @@ nav a:hover{
   background: #555;
 }
 /*resume_pdf*/
-#resume_pdf{
+#Resume{
  
 }
 .card-out{
-  width: 60%;
-  max-width: 900px;
-  padding: 20px;
+  padding: 10px;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.15); 
+  background: rgba(158, 147, 147, 0.15); 
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  display: flex;
-  flex-direction: column;
+ display: flex; /* ใช้ flex เพื่อจัด card-inner กลางในกล่อง */
+  justify-content: center;
   align-items: center;
-  margin-left: 600px;
-  margin-top: 50px;
-  
-
+  text-align: center;
+  flex-direction: column;
+  width: fit-content; /* ให้ขนาดเท่ากับเนื้อหาข้างใน */
+  height: fit-content;
+  margin: 2rem auto;
 }
 .card-inner{
-    width: 80%;      /* ขยายความกว้างเป็น 80% ของหน้าจอ */
-    max-width: 1000px; /* จำกัดไม่ให้เกิน 1000px */
+    width:90vh;      /* ขยายความกว้างเป็น 80% ของหน้าจอ */
     height: 90vh;    /* ขยายความสูงเป็น 90% ของ viewport */
     margin: 1rem auto; /* จัดให้อยู่ตรงกลาง */
     border-radius: 12px; /* ขอบมน */
     box-shadow: 0 8px 24px rgba(246, 246, 246, 0.518);
+    
+    
 }
 .My_resume {
   width: 100%;
@@ -303,8 +322,9 @@ nav a:hover{
     width: 200px;
     height: 200px;
 }
- 
+
 .list{
+    margin-top: 150px;
     display: flex; 
     gap: 20px;
     perspective: 1000px;  
@@ -355,8 +375,6 @@ nav a:hover{
     50%{transform: translateY(-50px);}
     100%{transform: translate(0);}
 }
-
-
 /* Container หลัก */
 .language-selector {
   position: relative;
@@ -379,7 +397,8 @@ nav a:hover{
   position: absolute;
   top: 100%; /* อยู่ใต้ current-lang */
   left: 0;
-  background-color: #000000;
+  background: rgba(255, 255, 255, 0.1);  /* สีขาวโปร่งใส 10% */
+  backdrop-filter: blur(8px);            /* เบลอพื้นหลัง */
   list-style: none;
   padding: 0;
   margin: 0;
@@ -402,6 +421,119 @@ nav a:hover{
 }
 .lang-text{
   color: white;
+}
+/*-book-*/
+.koprub-book{
+  position: relative;
+  width: 206px;
+  height: 206px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 100px;
+}
+.koprub-book img {
+  position: relative;
+  width: 206px;
+  height: 206px;
+  border-radius: 50%;
+  object-fit: cover;
+  z-index: 500;
+  box-shadow: 0 0 20px rgba(255, 150, 0, 0.5);
+  animation: spin 4s linear infinite;
+}
+.content-main{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: sans-serif;
+}
+.book{
+   position: relative;
+    width: 350px;
+    height: 500px;
+    transition: transform 0.5s;
+}
+.paper{
+   position: absolute;
+   width: 100%;
+   height: 100%;
+   perspective: 1500px;
+}
+.front,
+.back{
+    background-color: rgb(255, 255, 255);
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-origin: left;
+    transition: transform 0.5s;
+    border-left: 1px solid black;
+}
+.write-book{
+   margin: 10px;
+   max-width: 100%;
+   overflow: auto
+}
+.front{
+  z-index: 1;
+  backface-visibility: hidden;
+}
+.back{
+  z-index: 0;
+}
+.front-content,
+.back-content{
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+}
+/* controller button*/
+button{
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  margin: 10px;
+}
+button:focus{
+  outline: none;
+}
+button:hover i{
+  color: #636363;
+}
+i{
+  font-size: 50px;
+  color:gray;
+}
+#p1{
+  z-index: 3;
+}
+#p2{
+  z-index: 2;
+}
+#p3{
+  z-index: 1;
+}
+.flipped .front,
+.flipped .back {
+    transform: rotateY(-180deg);
+}
+.back-content{
+  transform: rotateY(180deg);
+}
+#cover{
+  background-color: #e21e80;
+  display: flex;
+  flex-direction: column;
+}
+.book-img{
+  width: 243px;
+  height: 279px;
 }
 /* สไตล์พื้นฐาน: ใช้กับ Mobile (เริ่มต้น) */
 /* @media: สำหรับโทรศัพท์มือถือแนวนอนและจอขนาดเล็ก (>= 576px) */
@@ -427,3 +559,51 @@ nav a:hover{
 @media (min-width: 1200px) {
  
 }
+/*
+.card-container {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  width: 150px;
+  height: 150px;
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card.selected {
+  border: 4px solid #ff9800;
+  transform: scale(1.1);
+  box-shadow: 0 0 20px rgba(255, 152, 0, 0.7);
+}
+.card {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #ff9800, #ff5722);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 1rem;
+}
+.card.selected::after {
+  opacity: 0.3;
+}
+*/

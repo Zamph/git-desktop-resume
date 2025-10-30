@@ -9,5 +9,11 @@
   "nav_skill": "Skill",
   "nav_about": "About me",
   "nav_resume": "Resume PDF",
-  "nav_contact": "Contact me"
-}
+  "nav_contact": "Contact me",
+  "nav_Experience":"Experience",
+  "html-write":"HTML is the language used to create the structure of a website. I have a foundational knowledge of using HTML, including the ability to arrange web structure semantically, create forms, and integrate it appropriately with CSS/JS. I am ready to continuously learn and develop further.<br><b>Experience</b></br>I began practicing HTML through small projects such as a Portfolio page, a Landing Page, and basic information display pages. I have learned to arrange the Layout structure appropriately and can apply it practically in basic websites.",
+  "css-write":"CSS (Cascading Style Sheets)CSS is the language used to manage the presentation and visual appearance of a website. I have a foundational understanding of using CSS, including the ability to arrange Responsive Layouts (for good display across all screens), proficiently use Flexbox/Grid, and create basic Animation/Transitions. I am ready to continuously learn and develop further.<br><b>Experience</b></br>began practicing CSS through small projects such as Styling a Portfolio page, a Landing Page, and creating Reusable Components. I have learned how to manage Style Specificity and how to write CSS code that is organized",
+  "js-write":"JavaScript is the language used to add interactivity and behavior to a website. I have a foundational knowledge of using JavaScript, including the ability to manage Events, manipulate the DOM (Document Object Model), and create basic functions to enhance Interactivity on web pages. I am ready to continuously learn and develop further.<br><b>Experience</b></br>I began practicing JavaScript through small projects, such as adding interesting features and functionalities to a portfolio website. This allowed me to learn how to write logical JS code and apply it to control the display and behavior of various elements on a website.",
+  "End-write":"<h1>Thank you</h1>",
+  "start-cover":"Skill"
+} 
